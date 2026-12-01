@@ -13,8 +13,9 @@ interface WordRevealProps {
 }
 
 /**
- * Revela o texto palavra por palavra. Usa só transições CSS com atraso por palavra
- * (sem timers pendentes) e não usa innerHTML. O texto completo fica no aria-label.
+ * Revela o texto palavra por palavra, com cada palavra subindo por trás de uma máscara.
+ * Usa só transições CSS com atraso por palavra (sem timers pendentes) e não usa innerHTML.
+ * O texto completo fica no aria-label.
  */
 export function WordReveal({ text, as: Tag = "h2", id, className, step = 70 }: WordRevealProps) {
   const ref = useRef<HTMLElement>(null);
@@ -24,7 +25,9 @@ export function WordReveal({ text, as: Tag = "h2", id, className, step = 70 }: W
     <Tag ref={ref} id={id} aria-label={text} className={cn(className, seen && "is-in")}>
       {words.map((w, i) => (
         <Fragment key={`${w}-${i}`}>
-          <span aria-hidden="true" className="palavra" style={{ transitionDelay: `${i * step}ms` }}>{w}</span>
+          <span aria-hidden="true" className="palavra-mask">
+            <span className="palavra" style={{ transitionDelay: `${i * step}ms` }}>{w}</span>
+          </span>
           {i < words.length - 1 ? " " : null}
         </Fragment>
       ))}

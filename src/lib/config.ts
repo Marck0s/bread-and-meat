@@ -1,10 +1,31 @@
+function parseSafeUrl(raw: string | undefined): URL | undefined {
+  const value = raw?.trim();
+  if (!value) return undefined;
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" || url.protocol === "http:" ? url : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+function parseSafeHref(raw: string | undefined, fallback: string): string {
+  const value = raw?.trim();
+  if (!value) return fallback;
+  if (value.startsWith("/") && !value.startsWith("//")) return value;
+  const parsed = parseSafeUrl(value);
+  return parsed && parsed.protocol === "https:" ? parsed.toString() : fallback;
+}
+
+export const SITE_URL = parseSafeUrl(process.env.NEXT_PUBLIC_SITE_URL);
+
 export const SITE = {
   name: "Pão com Carne Hamburgueria",
   tagline: "Sem frescura. Com qualidade.",
   address: ["Rua Bandeira Paulista, 478", "Itaim Bibi, São Paulo — SP", "CEP 04532-002"],
 } as const;
 
-export const MENU_URL = process.env.NEXT_PUBLIC_MENU_URL || "/cardapio";
+export const MENU_URL = parseSafeHref(process.env.NEXT_PUBLIC_MENU_URL, "/cardapio");
 
 export const IFOOD_URL =
   "https://www.ifood.com.br/delivery/sao-paulo-sp/pao-com-carne-hamburgueria---itaim-bibi-itaim-bibi/7fc14644-0dfb-47b6-bc71-ad54b5409da8";

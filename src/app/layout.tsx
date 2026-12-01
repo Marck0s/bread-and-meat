@@ -1,15 +1,17 @@
 import type { Metadata, Viewport } from "next";
 import { Bitter, Rammetto_One } from "next/font/google";
-import { INSTAGRAM_URL, SITE } from "@/lib/config";
+import { BurgerPreloader } from "@/components/layout/BurgerPreloader";
+import { PointerEffects } from "@/components/layout/PointerEffects";
+import { SmoothScroll } from "@/components/layout/SmoothScroll";
+import { INSTAGRAM_URL, SITE, SITE_URL } from "@/lib/config";
 import "./globals.css";
 
 const display = Rammetto_One({ weight: "400", subsets: ["latin"], variable: "--font-display", display: "swap" });
 const body = Bitter({ subsets: ["latin"], variable: "--font-body", display: "swap" });
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
-const socialImage = siteUrl ? new URL("/images/hero-poster.jpg", siteUrl).toString() : undefined;
+const socialImage = SITE_URL ? new URL("/images/hero-poster.jpg", SITE_URL).toString() : undefined;
 
 export const metadata: Metadata = {
-  ...(siteUrl ? { metadataBase: new URL(siteUrl) } : {}),
+  ...(SITE_URL ? { metadataBase: SITE_URL } : {}),
   title: "Pão com Carne | Hamburgueria no Itaim Bibi, São Paulo",
   description: "Hamburgueria no Itaim Bibi, São Paulo: burgers de 180g, smash e receitas de família. Conheça o cardápio, leia avaliações e peça pelo iFood.",
   keywords: [
@@ -70,6 +72,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(restaurantStructuredData).replace(/</g, "\\u003c") }}
         />
+        <BurgerPreloader />
+        <SmoothScroll />
+        <PointerEffects />
         {children}
       </body>
     </html>

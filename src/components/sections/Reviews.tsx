@@ -1,30 +1,83 @@
 "use client";
-import { useEffect, useRef } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { Button } from "@/components/ui/Button";
+import { CountUp } from "@/components/ui/CountUp";
+import { RatingStars } from "@/components/ui/RatingStars";
 import { WordReveal } from "@/components/ui/WordReveal";
 import { REVIEWS, type Review } from "@/data/reviews";
 import { GOOGLE_REVIEW_URL } from "@/lib/config";
+import { cn } from "@/lib/cn";
 
 function ReviewCard({ r }: { r: Review }) {
+  const [expanded, setExpanded] = useState(false);
+  const bodyId = useId();
+  const canExpand = r.text.length > r.highlight.length + 55;
+
   return (
-    <article className="flex w-[clamp(290px,30vw,430px)] flex-none snap-start flex-col gap-3.5 border-[3px] border-mustard bg-cream p-6 text-ink shadow-[8px_8px_0_#B3261E] transition-transform duration-500 hover:-translate-y-1.5">
-      <header className="flex items-center gap-3.5">
-        <div className="grid h-12 w-12 flex-none place-items-center rounded-full bg-brand font-display text-[22px] text-cream" aria-hidden="true">{r.name[0]}</div>
-        <div>
-          <b className="block text-[19px]">{r.name}</b>
-          <small className="opacity-75">{r.profile}</small>
+    <article
+      className={cn(
+        "rev-card flex w-[clamp(300px,31vw,420px)] flex-none snap-start flex-col gap-3 border-[3px] border-mustard bg-cream p-6 text-ink shadow-[8px_8px_0_#B3261E] transition-transform duration-500 hover:-translate-y-1.5",
+        expanded && "is-expanded",
+      )}
+    >
+      <header className="flex items-center gap-3">
+        <div
+          className="grid h-11 w-11 flex-none place-items-center rounded-full bg-brand font-display text-[20px] text-cream"
+          aria-hidden="true"
+        >
+          {r.name[0]}
+        </div>
+        <div className="min-w-0">
+          <b className="block truncate text-[17px] leading-snug">{r.name}</b>
+          <small className="block truncate opacity-75">{r.profile}</small>
         </div>
       </header>
-      <div className="text-xl tracking-[2px] text-[#C98F00]" aria-label={`${r.stars} de 5 estrelas`}>
-        {"★".repeat(r.stars)}
-        <span className="ml-2 text-sm tracking-normal text-ink/75">{r.when}</span>
+
+      <div className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-[15px]">
+        <span className="tracking-[2px] text-[#F6C445]" aria-label={`${r.stars} de 5 estrelas`}>
+          {"★".repeat(r.stars)}
+        </span>
+        <span className="rev-card__meta text-xs">{r.when}</span>
+        <span className="rev-card__meta text-xs" aria-hidden="true">·</span>
+        <span className="rev-card__meta text-xs">{r.meal}</span>
       </div>
-      <div className="-mt-1.5 text-sm opacity-75">{r.meal}</div>
-      <p className="m-0 whitespace-pre-line text-[15.5px] leading-relaxed">{r.text}</p>
-      <ul className="mt-auto flex list-none flex-wrap gap-2 border-t-2 border-dotted border-ink p-0 pt-3">
-        {r.tags.map((t) => <li key={t} className="bg-mustard px-2.5 py-1 text-sm font-semibold">{t}</li>)}
+
+      <div
+        id={bodyId}
+        className="rev-card__body"
+        {...(expanded ? { "data-lenis-prevent": "" } : {})}
+      >
+        {!expanded ? (
+          <>
+            <blockquote className="rev-card__highlight">
+              “{r.highlight}”
+            </blockquote>
+            <p className="rev-card__excerpt">{r.text}</p>
+          </>
+        ) : (
+          <p className="rev-card__full">{r.text}</p>
+        )}
+      </div>
+
+      {canExpand && (
+        <button
+          type="button"
+          className="rev-card__toggle"
+          aria-expanded={expanded}
+          aria-controls={bodyId}
+          onClick={() => setExpanded((open) => !open)}
+        >
+          {expanded ? "Ver resumo" : "Ler avaliação completa"}
+        </button>
+      )}
+
+      <ul className="mt-auto flex list-none flex-wrap gap-1.5 border-t border-dotted border-cream/25 p-0 pt-3">
+        {r.tags.slice(0, 4).map((t) => (
+          <li key={t} className="bg-mustard px-2.5 py-1 text-xs font-semibold">
+            {t}
+          </li>
+        ))}
       </ul>
-      <div className="text-[13px] opacity-70">Avaliação de cliente</div>
     </article>
   );
 }
@@ -87,19 +140,23 @@ export function Reviews() {
       <div ref={track} className="rev-track">
         <div ref={palco} className="rev-palco">
           <div className="px-4 sm:px-14">
-            <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
+            <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
               <div>
                 <p className="section-eyebrow">A casa é feita de encontros</p>
                 <WordReveal text="Quem prova, recomenda." className="section-title section-title--light" />
-                <p className="mt-3.5 max-w-[46ch] opacity-85">Experiências reais de quem já sentou à mesa com a gente.</p>
+                <p className="mt-3 max-w-[46ch] opacity-85">Experiências reais de quem já sentou à mesa com a gente.</p>
               </div>
               <div className="flex flex-wrap items-center gap-x-6 gap-y-4 lg:ml-auto lg:justify-end">
                 <div className="flex items-center gap-3">
                   <p className="sr-only">Nota 4,8 de 5 estrelas no Google, com mais de 15 mil avaliações.</p>
-                  <span aria-hidden="true" className="font-display text-4xl leading-none text-mustard">4,8</span>
+                  <span aria-hidden="true">
+                    <CountUp to={4.8} decimals={1} className="font-display text-4xl leading-none text-mustard tabular-nums" />
+                  </span>
                   <div aria-hidden="true">
-                    <span className="block text-lg leading-none tracking-[3px] text-mustard">★★★★★</span>
-                    <span className="mt-1 block text-sm opacity-85">+15 mil avaliações no Google</span>
+                    <RatingStars className="block text-lg leading-none text-mustard" />
+                    <span className="mt-1 block text-sm opacity-85">
+                      <CountUp to={15} prefix="+" suffix=" mil" duration={1900} /> avaliações no Google
+                    </span>
                   </div>
                 </div>
                 <Button href={GOOGLE_REVIEW_URL} variant="yellow" small>
@@ -107,7 +164,7 @@ export function Reviews() {
                 </Button>
               </div>
             </div>
-            <p aria-hidden="true" className="mt-4 text-[15px] font-semibold text-mustard">
+            <p aria-hidden="true" className="mt-3.5 text-[14px] font-semibold text-mustard">
               <span className="hint-dk">Continue rolando para ver mais</span>
               <span className="hint-mb">Deslize para o lado para ver mais</span> →
             </p>

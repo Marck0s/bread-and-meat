@@ -8,13 +8,14 @@ import { Gallery } from "@/components/sections/Gallery";
 import { Hero } from "@/components/sections/Hero";
 import { History } from "@/components/sections/History";
 import { Location } from "@/components/sections/Location";
+import { MenuShowcase } from "@/components/sections/MenuShowcase";
 import { Order } from "@/components/sections/Order";
 import { Reviews } from "@/components/sections/Reviews";
+import { Marquee } from "@/components/ui/Marquee";
+import { SITE_URL } from "@/lib/config";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
-
-export const metadata: Metadata = siteUrl
-  ? { alternates: { canonical: new URL("/", siteUrl) } }
+export const metadata: Metadata = SITE_URL
+  ? { alternates: { canonical: new URL("/", SITE_URL) } }
   : {};
 
 export default function Home() {
@@ -23,11 +24,13 @@ export default function Home() {
       <Header />
       <main>
         <Hero />
+        <MenuShowcase />
         <Featured />
+        <Marquee words={["Pão", "Carne", "Chapa", "Chimichurri"]} className="marquee--mustard" />
         <Gallery />
         <History />
         <Reviews />
-        <Order />
+        <Order videoSrc="/videos/chapa.mp4" />
         <Location />
       </main>
       <Footer />

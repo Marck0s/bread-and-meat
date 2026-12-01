@@ -53,7 +53,7 @@ NEXT: <agent> because <reason>
 - `docs/team/*` - owner named above only; others append to decisions.md.
 - `app/**`, `components/**` markup/styles - frontend.
 - `lib/motion*`, `hooks/use*Motion*`, GSAP/Lenis code - animation.
-- `components/three/**` - 3d-motion.
+- `src/components/hero/**` - layered hero composition and scroll animation.
 - metadata, sitemap, robots, JSON-LD - seo.
 - tracking/consent code - growth-analytics.
 - Others may fix a file they do not own only for trivial one-line issues, and must say so in the report.

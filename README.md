@@ -11,7 +11,7 @@ npm run build && npm start
 
 ```
 public/images/…            fotos reais (JPEG otimizado)
-public/frames/chimibacon/  sequência de 75 quadros WebP para o hero
+public/hero-img/            imagens em camadas usadas na composição do hero
 src/app/                   layout (fontes, metadata), páginas e globals.css (sistema visual e motion)
 src/lib/config.ts          LINKS OFICIAIS: iFood, WhatsApp, mapa, endereço, navegação
 src/lib/images.ts          catálogo de fotos + texto alternativo
@@ -22,7 +22,7 @@ src/hooks/                 useInView (entrada uma única vez), useActiveSection 
 src/components/ui/         Button, Photo, Reveal, WordReveal
 src/components/layout/     Header, Footer, WhatsAppFloat
 src/components/sections/   Hero, History, Featured, Gallery, Menu, Reviews, Order, Location
-src/components/hero/       carregamento e renderização dos quadros do hero conforme a rolagem
+src/components/hero/       composição do hero e animações sincronizadas à rolagem
 ```
 
 ## Para editar
@@ -30,12 +30,12 @@ src/components/hero/       carregamento e renderização dos quadros do hero con
 - **Cardápio:** rota dedicada `/cardapio`; configure `NEXT_PUBLIC_MENU_URL` para apontar os links a outro endereço quando o domínio estiver publicado.
 - **Preços e itens:** `src/data/menu.ts` (os destaques usam o preço/descrição do cardápio).
 - **Novas avaliações:** acrescente objetos em `src/data/reviews.ts` (somente textos reais). Com 3 ou mais, o carrossel horizontal por rolagem ativa sozinho.
-- **Trocar a animação do hero:** substitua os quadros em `public/frames/chimibacon/960/` e `public/frames/chimibacon/1920/`, mantendo os nomes `frame_001.webp` a `frame_075.webp`.
+- **Trocar imagens do hero:** substitua as camadas correspondentes em `public/hero-img/`, mantendo os nomes usados em `HeroExperience.tsx`.
 
 ## Movimento e acessibilidade
 - Entradas por `IntersectionObserver` (uma vez), palavra por palavra com transições CSS, máscara nas fotos.
 - Revelações por rolagem e animações decorativas respeitam `prefers-reduced-motion`.
-- O hero mantém a sequência original de quadros sincronizada com a rolagem; com "reduzir movimento", mostra o primeiro quadro sem animar.
+- O hero monta as camadas de fundo, mesa, prato, burger, iluminação e selo conforme a rolagem; com "reduzir movimento", a composição permanece estática.
 - Carrossel de avaliações: `sticky` + `translate3d`; em telas < 760 px vira fita com gesto horizontal.
 
 ## Publicação do cardápio

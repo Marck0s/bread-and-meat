@@ -3,18 +3,22 @@
 import { useEffect, useRef } from "react";
 import { Photo } from "@/components/ui/Photo";
 import { Reveal } from "@/components/ui/Reveal";
+import { SauceDrip } from "@/components/ui/SauceDrip";
 import { WordReveal } from "@/components/ui/WordReveal";
 import { HISTORY_STEPS } from "@/data/history";
 import { loadGsapScroll } from "@/lib/gsap-scroll";
 
 export function History() {
+  const sectionRef = useRef<HTMLElement>(null);
   const timelineRef = useRef<HTMLDivElement>(null);
   const progressRef = useRef<HTMLSpanElement>(null);
+  const photoParallaxRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    const section = sectionRef.current;
     const timeline = timelineRef.current;
     const progress = progressRef.current;
-    if (!timeline || !progress || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!section || !timeline || !progress) return;
 
     let cancelled = false;
     let revert: (() => void) | null = null;
@@ -22,7 +26,10 @@ export function History() {
     void loadGsapScroll()
       .then(({ gsap }) => {
         if (cancelled) return;
-        const context = gsap.context(() => {
+        const mm = gsap.matchMedia();
+        revert = () => mm.revert();
+
+        mm.add("(prefers-reduced-motion: no-preference)", () => {
           gsap.fromTo(
             progress,
             { scaleY: 0 },
@@ -37,8 +44,26 @@ export function History() {
               },
             },
           );
-        }, timeline);
-        revert = () => context.revert();
+
+          const photoLayer = photoParallaxRef.current;
+          if (photoLayer) {
+            gsap.fromTo(
+              photoLayer,
+              { yPercent: -6 },
+              {
+                yPercent: 6,
+                ease: "none",
+                scrollTrigger: {
+                  trigger: photoLayer.closest(".story-photo"),
+                  start: "top bottom",
+                  end: "bottom top",
+                  scrub: 0.6,
+                  invalidateOnRefresh: true,
+                },
+              },
+            );
+          }
+        });
       })
       .catch((error: unknown) => {
         if (!cancelled) console.error("Não foi possível iniciar a animação da linha do tempo.", error);
@@ -51,10 +76,13 @@ export function History() {
   }, []);
 
   return (
-    <section id="historia" className="story-section story-section--origin relative grid scroll-mt-20 gap-10 overflow-clip px-4 py-20 sm:px-10 md:grid-cols-[.9fr_1.1fr] md:gap-16 md:py-28 lg:px-14">
+    <section ref={sectionRef} id="historia" className="story-section story-section--origin relative grid scroll-mt-20 gap-10 overflow-clip px-4 pb-20 pt-36 sm:px-10 md:grid-cols-[.9fr_1.1fr] md:gap-16 md:pb-28 md:pt-44 lg:px-14">
+      <SauceDrip variant="charcoal" />
       <Reveal variant="mask" className="relative z-10 self-start md:max-w-[520px]">
         <figure className="story-photo relative m-0 aspect-[3/4]">
-          <Photo name="ambiente" sizes="(max-width: 768px) 100vw, 520px" />
+          <div ref={photoParallaxRef} className="story-photo__parallax">
+            <Photo name="ambiente" sizes="(max-width: 768px) 100vw, 520px" />
+          </div>
           <figcaption className="story-photo__caption absolute bottom-6 px-3.5 py-1.5 font-display text-[15px]">
             O ambiente da casa
           </figcaption>
@@ -62,7 +90,7 @@ export function History() {
       </Reveal>
       <div className="relative z-10">
         <p className="section-eyebrow">Uma história de família</p>
-        <WordReveal text="Da portinha à referência" className="section-title section-title--light mb-8" />
+        <WordReveal text="Da portinha à referência" className="section-title mb-8" />
         <div ref={timelineRef} className="story-timeline-wrap relative">
           <span ref={progressRef} aria-hidden="true" className="story-timeline__progress" />
           <ol className="story-timeline m-0 list-none p-0">

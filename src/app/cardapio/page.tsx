@@ -5,12 +5,10 @@ import { WhatsAppFloat } from "@/components/layout/WhatsAppFloat";
 import { Menu } from "@/components/sections/Menu";
 import { Photo } from "@/components/ui/Photo";
 import { Button } from "@/components/ui/Button";
-import { IFOOD_URL } from "@/lib/config";
-
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+import { IFOOD_URL, SITE_URL } from "@/lib/config";
 
 export const metadata: Metadata = {
-  ...(siteUrl ? { alternates: { canonical: new URL("/cardapio", siteUrl) } } : {}),
+  ...(SITE_URL ? { alternates: { canonical: new URL("/cardapio", SITE_URL) } } : {}),
   title: "Cardápio de burgers e smash | Pão com Carne no Itaim Bibi",
   description: "Veja o cardápio da Pão com Carne no Itaim Bibi, São Paulo: burgers de 180g, smashs, família Chimichurri, entradas e extras.",
 };

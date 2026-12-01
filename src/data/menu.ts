@@ -21,7 +21,7 @@ export const MENU: MenuCategory[] = [
     id: "smash", tab: "Smashs", title: "Burgers Smash",
     note: "*Para tostar nosso pão, utilizamos parte de gordura suína. Em caso de restrição, por favor nos avise!",
     items: [
-      { name: "Double Fake Smash", price: 37, photo: "doubleFake", description: "Pão branco, 2 smashs de carne bovina de 90g, cheddar, alface, cebola e molho fake." },
+      { name: "Fake Smash", price: 37, photo: "doubleFake", description: "Pão branco, 2 smashs de carne bovina de 90g, cheddar, alface, cebola e molho fake." },
       { name: "Quarteirola", price: 37, photo: "quarteirola", description: "Pão com gergelim, 2 smashs de carne bovina de 90g, queijo cheddar e prato, cebola, picles e molho quarteirola." },
     ],
   },
@@ -71,7 +71,7 @@ export const MENU: MenuCategory[] = [
 
 /** Destaques: referenciam itens do cardápio pelo nome (preço e descrição vêm de lá). */
 export const FEATURED_NAMES = [
-  "Chimibacon", "Double Fake Smash", "Batata da Casa",
+  "Chimibacon", "Fake Smash", "Batata da Casa",
 ] as const;
 
 export function findItem(name: string): MenuItem | undefined {

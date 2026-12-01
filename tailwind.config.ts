@@ -6,10 +6,10 @@ const config: Config = {
     extend: {
       colors: {
         brand: "#B3261E",
-        ink: "#4A1210",
-        cream: "#F4E7C5",
-        paper: "#EFDDB0",
-        mustard: "#F9C80E",
+        ink: "#1A0F0C",
+        cream: "#F7F0E2",
+        paper: "#EEE3D0",
+        mustard: "#F6C445",
       },
       fontFamily: {
         display: ["var(--font-display)", "Arial Black", "sans-serif"],
