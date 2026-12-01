@@ -1,7 +1,10 @@
 node_modules
+<<<<<<< HEAD
 .next
 out
 *.tsbuildinfo
 .tsupgrader/
 .motion-audit/
 docs/team/reports/
+=======
+>>>>>>> 4b21375 (feat: changed animations and website visual)

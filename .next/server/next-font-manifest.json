@@ -1,0 +1,19 @@
+{
+  "app": {
+    "[project]/src/app/_not-found/page": [
+      "static/media/f57880dde8e7e068-s.p.3zwcaptc02r0s.woff2",
+      "static/media/cfd716a984e35d0b-s.p.0y5x2yv5t_t3-.woff2"
+    ],
+    "[project]/src/app/cardapio/page": [
+      "static/media/f57880dde8e7e068-s.p.3zwcaptc02r0s.woff2",
+      "static/media/cfd716a984e35d0b-s.p.0y5x2yv5t_t3-.woff2"
+    ],
+    "[project]/src/app/page": [
+      "static/media/f57880dde8e7e068-s.p.3zwcaptc02r0s.woff2",
+      "static/media/cfd716a984e35d0b-s.p.0y5x2yv5t_t3-.woff2"
+    ]
+  },
+  "appUsingSizeAdjust": true,
+  "pages": {},
+  "pagesUsingSizeAdjust": false
+}

@@ -1,0 +1,34 @@
+{
+  "headers": {
+    "x-nextjs-stale-time": "300",
+    "x-nextjs-prerender": "1",
+    "x-next-cache-tags": "_N_T_/layout,_N_T_/cardapio/layout,_N_T_/cardapio/page,_N_T_/cardapio"
+  },
+  "segmentPaths": [
+    "/_tree",
+    "/_full",
+    "/cardapio/__PAGE__"
+  ],
+  "prefetchHints": {
+    "hints": 64,
+    "slots": {
+      "children": {
+        "hints": 96,
+        "slots": {
+          "children": {
+            "hints": 160,
+            "slots": null
+          }
+        }
+      }
+    }
+  },
+  "routeCache": {
+    "key": "/route-cache/APP_PAGE/4bb27994b384318d9d060b7dbf2975ecc0e4af8b3434f13e08a1026fa202f874/$/cardapio",
+    "owner": {
+      "kind": "APP_PAGE",
+      "sourceRoute": "/cardapio/page"
+    },
+    "isFallback": false
+  }
+}
