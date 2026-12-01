@@ -25,14 +25,18 @@ const SHOWCASE_ITEMS = SHOWCASE_NAMES.map((name) => {
 
 export function MenuShowcase() {
   const sectionRef = useRef<HTMLElement>(null);
+  const pinRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const progressRef = useRef<HTMLDivElement>(null);
+  const progressFillRef = useRef<HTMLSpanElement>(null);
 
   useEffect(() => {
     const section = sectionRef.current;
+    const pin = pinRef.current;
     const track = trackRef.current;
     const progress = progressRef.current;
-    if (!section || !track || !progress) return;
+    const progressFill = progressFillRef.current;
+    if (!section || !pin || !track || !progress || !progressFill) return;
 
     const slides = Array.from(
       track.querySelectorAll<HTMLElement>(".menu-showcase__slide"),
@@ -55,6 +59,8 @@ export function MenuShowcase() {
         const { gsap, ScrollTrigger } = await loadGsapScroll();
         if (disposed) return;
 
+        const isCoarse = window.matchMedia("(pointer: coarse)").matches;
+
         section.style.setProperty("--menu-slide-count", String(slides.length));
         const updateSlideWidth = () => {
           section.style.setProperty("--menu-slide-width", `${section.clientWidth}px`);
@@ -64,38 +70,47 @@ export function MenuShowcase() {
         delete section.dataset.fallback;
         section.dataset.ready = "true";
 
-        const syncProgress = (value: number) => {
-          const activeIndex = Math.round(value * (slides.length - 1));
-          section.style.setProperty("--menu-progress", String(value));
-          progress.setAttribute("aria-valuenow", String(Math.round(value * 100)));
+        let lastActiveIndex = -1;
+        let lastRoundedPct = -1;
 
-          slides.forEach((slide, index) => {
-            const active = index === activeIndex;
-            slide.inert = !active;
-            if (active) {
-              slide.removeAttribute("aria-hidden");
-            } else {
-              slide.setAttribute("aria-hidden", "true");
-            }
-          });
+        const syncProgress = (value: number) => {
+          const clamped = Math.min(1, Math.max(0, value));
+          gsap.set(progressFill, { scaleX: clamped });
+
+          const roundedPct = Math.round(clamped * 100);
+          if (roundedPct !== lastRoundedPct) {
+            lastRoundedPct = roundedPct;
+            progress.setAttribute("aria-valuenow", String(roundedPct));
+          }
+
+          const activeIndex = Math.round(clamped * (slides.length - 1));
+          if (activeIndex !== lastActiveIndex) {
+            lastActiveIndex = activeIndex;
+            slides.forEach((slide, index) => {
+              const active = index === activeIndex;
+              slide.inert = !active;
+              if (active) {
+                slide.removeAttribute("aria-hidden");
+              } else {
+                slide.setAttribute("aria-hidden", "true");
+              }
+            });
+          }
         };
 
         const tween = gsap.to(track, {
           x: () => -(track.scrollWidth - section.clientWidth),
           ease: "none",
+          force3D: true,
           scrollTrigger: {
             trigger: section,
-            start: () => `top top-=${Math.round(window.innerHeight * 0.3)}`,
+            start: () => `top top-=${Math.round(pin.clientHeight * 0.3)}`,
             end: "bottom bottom",
-            scrub: 0.35,
+            scrub: isCoarse ? true : 0.35,
             invalidateOnRefresh: true,
-          },
-          onUpdate: () => {
-            const distance = track.scrollWidth - section.clientWidth;
-            const position = Number(gsap.getProperty(track, "x"));
-            syncProgress(
-              distance > 0 ? Math.min(1, Math.max(0, -position / distance)) : 0,
-            );
+            onUpdate: (self) => {
+              syncProgress(self.progress);
+            },
           },
         });
 
@@ -132,7 +147,7 @@ export function MenuShowcase() {
       aria-label="Burgers favoritos da casa"
       data-fallback="true"
     >
-      <div className="menu-showcase__pin">
+      <div className="menu-showcase__pin" ref={pinRef}>
         <div className="menu-showcase__track" ref={trackRef}>
           {SHOWCASE_ITEMS.map((item, index) => (
             <article className="menu-showcase__slide" key={item.name}>
@@ -142,18 +157,20 @@ export function MenuShowcase() {
                 </p>
                 <h2>{item.name}</h2>
                 <p className="menu-showcase__description">{item.description}</p>
-                <p className="menu-showcase__price">
-                  R$ {item.price.toFixed(2).replace(".", ",")}
-                </p>
-                <Button href={MENU_URL}>Ver cardápio completo</Button>
+                <div className="menu-showcase__cta-row">
+                  <p className="menu-showcase__price">
+                    R$ {item.price.toFixed(2).replace(".", ",")}
+                  </p>
+                  <Button href={MENU_URL}>Ver cardápio completo</Button>
+                </div>
               </div>
 
               {index === 0 ? (
                 <img
                   className="menu-showcase__burger-image menu-showcase__hero-image"
-                  src="/hero-img/burguer.png"
+                  src="/hero-img/burguer.webp"
                   alt={item.name}
-                  fetchPriority="high"
+                  decoding="async"
                 />
               ) : item.photo === "doubleFake" || item.photo === "meuMano" || item.photo === "quarteirola" ? (
                 <img
@@ -164,6 +181,7 @@ export function MenuShowcase() {
                   }
                   src={IMG[item.photo].src}
                   alt={item.name}
+                  decoding="async"
                 />
               ) : (
                 <div className="menu-showcase__photo" style={{ position: "absolute" }}>
@@ -190,7 +208,7 @@ export function MenuShowcase() {
             aria-valuemax={100}
             aria-valuenow={0}
           >
-            <span className="menu-showcase__progress-fill" />
+            <span ref={progressFillRef} className="menu-showcase__progress-fill" />
           </div>
         </div>
       </div>

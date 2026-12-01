@@ -10,7 +10,8 @@ import { loadGsapScroll } from "@/lib/gsap-scroll";
 export function SmoothScroll() {
   useEffect(() => {
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced) return;
+    const fineDesktop = matchMedia("(hover: hover) and (pointer: fine)").matches;
+    if (reduced || !fineDesktop) return;
 
     let disposed = false;
     let cleanup: (() => void) | null = null;

@@ -930,13 +930,13 @@
   }
 
   .hero--layered .hero__plate-anchor {
-    bottom: 10%;
-    width: min(82vw, 92svh, 920px);
+    bottom: 8%;
+    width: min(78vw, 76svh, 820px);
   }
 
   .hero--layered .hero__burger-anchor {
-    bottom: calc(10% + min(82vw, 92svh, 920px) * 0.207);
-    width: min(61vw, 68svh, 680px);
+    bottom: calc(8% + min(78vw, 76svh, 820px) * 0.207);
+    width: min(56vw, 54svh, 580px);
   }
 
   .hero--layered .hero__lamp {
@@ -946,8 +946,8 @@
   }
 
   .hero--layered .hero__seal {
-    left: calc(50% + min(22vw, 185px));
-    bottom: calc(10% + min(82vw, 92svh, 920px) * 0.207 + min(61vw, 68svh, 680px) * 0.42);
+    left: calc(50% + min(20vw, 170px));
+    bottom: calc(8% + min(78vw, 76svh, 820px) * 0.207 + min(56vw, 54svh, 580px) * 0.42);
   }
 
   .hero--layered .hero__copy {
@@ -974,11 +974,11 @@
   }
 
   .hero--layered .hero__burger-name-chimi {
-    font-size: clamp(28px, 9.5vw, 46px);
+    font-size: clamp(26px, 8.8vw, 42px);
   }
 
   .hero--layered .hero__burger-name-bacon {
-    font-size: clamp(54px, 18.5vw, 88px);
+    font-size: clamp(50px, 17vw, 82px);
   }
 
   .hero--layered .hero__steam {
@@ -988,19 +988,19 @@
   }
 
   .hero--layered .hero__plate-anchor {
-    bottom: 16%;
-    width: 108vw;
+    bottom: 8%;
+    width: min(104vw, 74svh);
   }
 
   .hero--layered .hero__burger-anchor {
-    bottom: calc(16% + 22.3vw);
-    width: 80vw;
+    bottom: calc(8% + min(104vw, 74svh) * 0.207);
+    width: min(76vw, 52svh);
   }
 
   .hero--layered .hero__seal {
-    left: calc(50% + 23vw);
-    bottom: calc(16% + 22.3vw + 34vw);
-    width: clamp(64px, 18vw, 88px);
+    left: calc(50% + min(22vw, 15svh));
+    bottom: calc(8% + min(104vw, 74svh) * 0.207 + min(32vw, 22svh));
+    width: clamp(60px, 17vw, 84px);
   }
 
   .hero--layered .hero__lamp {
@@ -2301,69 +2301,165 @@
 
 /* Tablet version */
 @media (max-width: 1023px) {
+  .menu-showcase[data-ready="true"] .menu-showcase__copy {
+    top: clamp(86px, 9.5svh, 114px);
+    right: clamp(24px, 5vw, 56px);
+    left: clamp(24px, 5vw, 56px);
+    width: auto;
+    max-width: 560px;
+    transform: none;
+  }
+
+  .menu-showcase[data-ready="true"] .menu-showcase__copy h2 {
+    max-width: 16ch;
+    font-size: clamp(34px, 5.4vw, 52px);
+  }
+
+  .menu-showcase[data-ready="true"] .menu-showcase__cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 18px;
+    margin-top: 12px;
+  }
+
+  .menu-showcase[data-ready="true"] .menu-showcase__price {
+    margin: 0;
+  }
+
   .menu-showcase[data-ready="true"] .menu-showcase__burger-image,
   .menu-showcase[data-ready="true"] .menu-showcase__photo {
-    bottom: calc(10% + min(82vw, 92svh, 920px) * 0.207);
-    width: min(61vw, 68svh, 680px);
+    bottom: calc(8% + min(78vw, 76svh, 820px) * 0.207);
+    width: min(56vw, 54svh, 580px);
   }
 
   .menu-showcase[data-ready="true"] .menu-showcase__photo {
-    height: min(47.2vw, 52.6svh, 526px);
+    height: min(43.3vw, 41.8svh, 449px);
   }
 }
 
 /* Mobile version */
 @media (max-width: 640px) {
   .menu-showcase[data-ready="true"] .menu-showcase__copy {
-    top: clamp(102px, 12vh, 132px);
+    top: max(76px, calc(64px + env(safe-area-inset-top)));
     right: 20px;
     left: 20px;
     width: auto;
+    max-width: none;
     transform: none;
   }
 
+  .menu-showcase[data-ready="true"] .menu-showcase__eyebrow {
+    margin-bottom: 6px;
+    font-size: 10px;
+  }
+
   .menu-showcase[data-ready="true"] .menu-showcase__copy h2 {
-    font-size: clamp(36px, 10vw, 48px);
+    max-width: 15ch;
+    font-size: clamp(28px, 7.8vw, 40px);
+    line-height: 0.98;
   }
 
   .menu-showcase[data-ready="true"] .menu-showcase__description {
-    max-width: 35ch;
+    max-width: 38ch;
+    margin-top: 6px;
     font-size: 13px;
+    line-height: 1.42;
+  }
+
+  .menu-showcase[data-ready="true"] .menu-showcase__cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+    margin-top: 10px;
   }
 
   .menu-showcase[data-ready="true"] .menu-showcase__price {
-    margin: 8px 0 12px;
-    font-size: 21px;
+    margin: 0;
+    font-size: 20px;
   }
 
   .menu-showcase[data-ready="true"] .menu-showcase__copy .btn {
-    min-height: 42px;
-    padding: 8px 12px;
+    min-height: 40px;
+    padding: 8px 14px;
     font-size: 12px;
   }
 
   .menu-showcase[data-ready="true"] .menu-showcase__photo {
     top: auto;
     right: auto;
-    bottom: calc(16% + 22.3vw);
+    bottom: calc(8% + min(104vw, 74svh) * 0.207);
     left: 50%;
-    width: 80vw;
-    height: min(61.9vw, 42svh);
+    width: min(76vw, 52svh);
+    height: min(58.8vw, 40.2svh);
     transform: translateX(-50%);
   }
 
   .menu-showcase[data-ready="true"] .menu-showcase__burger-image {
-    bottom: calc(16% + 22.3vw);
-    width: 80vw;
+    bottom: calc(8% + min(104vw, 74svh) * 0.207);
+    width: min(76vw, 52svh);
   }
 
   .menu-showcase__progress {
+    bottom: max(14px, env(safe-area-inset-bottom));
     gap: 10px;
     font-size: 9px;
   }
 
   .menu-showcase__progress-track {
     width: 24vw;
+  }
+}
+
+/* Mobile com altura útil reduzida (ex.: Safari/Chrome com barra aberta) */
+@media (max-width: 640px) and (max-height: 640px) {
+  .hero--layered .hero__plate-anchor {
+    bottom: 6%;
+    width: min(92vw, 66svh);
+  }
+
+  .hero--layered .hero__burger-anchor,
+  .menu-showcase[data-ready="true"] .menu-showcase__burger-image,
+  .menu-showcase[data-ready="true"] .menu-showcase__photo {
+    bottom: calc(6% + min(92vw, 66svh) * 0.207);
+    width: min(64vw, 44svh);
+  }
+
+  .menu-showcase[data-ready="true"] .menu-showcase__photo {
+    height: min(49.5vw, 34svh);
+  }
+
+  .menu-showcase[data-ready="true"] .menu-showcase__copy {
+    top: 70px;
+  }
+
+  .menu-showcase[data-ready="true"] .menu-showcase__copy h2 {
+    font-size: clamp(24px, 7vw, 32px);
+  }
+}
+
+/* Alívio de GPU em telas móveis e toque: remove filtros SVG/drop-shadow caros por frame */
+@media (max-width: 1023px), (pointer: coarse) {
+  .hero--layered .hero__steam-wisp g {
+    filter: none;
+  }
+
+  .hero--layered .hero__steam {
+    mix-blend-mode: normal;
+  }
+
+  .hero--layered .hero__table,
+  .hero--layered .hero__plate,
+  .hero--layered .hero__lamp,
+  .hero--layered .hero__seal,
+  .hero--layered .hero__intro-bg {
+    filter: none;
+  }
+
+  .hero--layered .hero__art .hero__burger,
+  .menu-showcase__burger-image {
+    filter: drop-shadow(0 16px 14px rgb(0 0 0 / 34%));
   }
 }
 

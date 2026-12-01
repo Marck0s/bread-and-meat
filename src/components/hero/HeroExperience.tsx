@@ -70,112 +70,170 @@ export function HeroExperience() {
           steam: steamRef.current,
         };
 
-        gsap.set(stage, {
-          "--hero-progress": 0,
-          "--hero-shadow-opacity": 0,
-          "--hero-shadow-x": "0px",
-          "--hero-shadow-y": "10px",
-          "--hero-shadow-scale": 0.72,
-          "--hero-shadow-blur": "16px",
-        });
-        gsap.set(
-          [layers.table, layers.plate, layers.burger, layers.seal, layers.lamp, layers.steam],
-          { opacity: 0, transformPerspective: 1200 },
-        );
-        gsap.set(layers.burgerName, { opacity: 0, x: -120 });
-        gsap.set(layers.table, { yPercent: 18, scale: 1.05, transformOrigin: "50% 100%" });
-        gsap.set(layers.plate, { xPercent: 55, yPercent: 8, scale: 0.86, rotate: 5 });
-        gsap.set(layers.burger, { xPercent: -85, yPercent: 10, scale: 0.8, rotate: -8, transformOrigin: "50% 58%" });
-        gsap.set(layers.seal, { scale: 0.42, rotate: 22 });
-        gsap.set(layers.lamp, { yPercent: -20, scale: 0.88 });
-        const introScene = introSceneRef.current;
+        const progressFill = stage.querySelector<HTMLElement>(".hero__progress-fill");
+        const scrollCue = stage.querySelector<HTMLElement>(".hero__scroll-cue");
+        const mm = gsap.matchMedia();
 
-        if (copy) gsap.set(copy, { y: 0, autoAlpha: 1 });
-        if (eyebrow) gsap.set(eyebrow, { y: 0, autoAlpha: 1 });
-        if (introScene) gsap.set(introScene, { autoAlpha: 1, scale: 1 });
-        gsap.set([background, lighting, vignette, footer], { autoAlpha: 1 });
-        if (firstMenuBurger) gsap.set(firstMenuBurger, { opacity: 0 });
-
-        const timeline = gsap.timeline({
-          defaults: { ease: "power3.out" },
-          scrollTrigger: {
-            trigger: section,
-            start: "top top",
-            end: "bottom bottom",
-            scrub: 0.12,
-            invalidateOnRefresh: true,
-            onUpdate: (trigger: InstanceType<typeof ScrollTrigger>) => {
-              const progress = trigger.progress;
-              stage.style.setProperty("--hero-progress", String(progress));
-              stage.style.pointerEvents = progress >= 0.99 ? "none" : "";
-              if (copy) copy.inert = progress >= 0.24;
-            },
+        mm.add(
+          {
+            desktop: "(min-width: 1024px)",
+            mobile: "(max-width: 1023px)",
+            coarse: "(pointer: coarse)",
           },
-        });
+          (ctx) => {
+            const { desktop, coarse } = ctx.conditions ?? {};
 
-        timeline
-          .to(eyebrow, { autoAlpha: 0, y: -14, duration: 0.08 }, 0.03)
-          .to(copy, { autoAlpha: 0, y: -36, duration: 0.12 }, 0.04)
-          .to(introScene, { autoAlpha: 0, scale: 1.15, duration: 0.16, ease: "power2.inOut" }, 0.02)
-          .to(layers.table, { opacity: 1, yPercent: 0, scale: 1, duration: 0.12 }, 0.04)
-          .to(layers.plate, { opacity: 1, xPercent: 0, yPercent: 0, scale: 1, rotate: 0, duration: 0.14 }, 0.14)
-          .to(layers.burger, { opacity: 1, xPercent: 0, yPercent: 0, scale: 1, rotate: 0, duration: 0.16 }, 0.25)
-          .to(layers.burgerName, { opacity: 1, x: 0, duration: 0.16 }, 0.25)
-          .to(layers.seal, { opacity: 1, scale: 1, rotate: 0, duration: 0.1 }, 0.46)
-          .to(layers.lamp, { opacity: 1, yPercent: 0, scale: 1, duration: 0.1 }, 0.51)
-          .to(layers.steam, { opacity: 0.82, duration: 0.22 }, 0.42)
-          .to(stage, {
-            "--hero-shadow-opacity": 0.68,
-            "--hero-shadow-x": "-8px",
-            "--hero-shadow-y": "13px",
-            "--hero-shadow-scale": 1,
-            "--hero-shadow-blur": "18px",
-            duration: 0.18,
-          }, 0.25);
+            if (desktop) {
+              gsap.set(stage, {
+                "--hero-shadow-opacity": 0,
+                "--hero-shadow-x": "0px",
+                "--hero-shadow-y": "10px",
+                "--hero-shadow-scale": 0.72,
+                "--hero-shadow-blur": "16px",
+              });
+            }
 
-        // Keep the assembled composition briefly before the next section arrives.
-        timeline
-          .to(layers.burger, { yPercent: -1.5, rotate: 0.4, duration: 0.08 }, 0.57)
-          .to(layers.plate, { yPercent: 1.2, duration: 0.08 }, 0.57)
-          .to(layers.seal, { yPercent: -2, rotate: 2, duration: 0.08 }, 0.57)
-          .to(layers.lamp, { yPercent: -19, duration: 0.08 }, 0.57)
-          .to(stage, {
-            "--hero-shadow-x": "10px",
-            "--hero-shadow-y": "16px",
-            "--hero-shadow-blur": "20px",
-            "--hero-shadow-opacity": 0.58,
-            duration: 0.12,
-          }, 0.57);
+            gsap.set(
+              [layers.table, layers.plate, layers.burger, layers.seal, layers.lamp, layers.steam],
+              desktop
+                ? { opacity: 0, transformPerspective: 1200, force3D: true }
+                : { opacity: 0, force3D: true },
+            );
+            gsap.set(layers.burgerName, { opacity: 0, x: desktop ? -120 : -56, force3D: true });
+            gsap.set(layers.table, { yPercent: 18, scale: 1.05, transformOrigin: "50% 100%" });
+            gsap.set(layers.plate, { xPercent: 55, yPercent: 8, scale: 0.86, rotate: 5 });
+            gsap.set(layers.burger, { xPercent: -85, yPercent: 10, scale: 0.8, rotate: -8, transformOrigin: "50% 58%" });
+            gsap.set(layers.seal, { scale: 0.42, rotate: 22 });
+            gsap.set(layers.lamp, { yPercent: -20, scale: 0.88 });
+            const introScene = introSceneRef.current;
 
-        // The next section rises over the hero; the burger is the only layer retained.
-        timeline
-          .to(footer, { autoAlpha: 0, duration: 0.06 }, 0.64)
-          .to(layers.table, { opacity: 0, yPercent: 14, scale: 0.94, duration: 0.07 }, 0.65)
-          .to(layers.plate, { opacity: 0, yPercent: 18, rotate: 3, duration: 0.07 }, 0.70)
-          .to(layers.burgerName, { opacity: 0, x: -60, duration: 0.07 }, 0.70)
-          .to(layers.seal, { opacity: 0, scale: 0.54, rotate: 18, duration: 0.07 }, 0.70)
-          .to(layers.lamp, { opacity: 0, yPercent: -28, scale: 0.82, duration: 0.07 }, 0.70)
-          .to(layers.steam, { opacity: 0, yPercent: -35, scale: 0.7, duration: 0.07 }, 0.70)
-          .to(background, { autoAlpha: 0, duration: 0.32 }, 0.65)
-          .to(lighting, { autoAlpha: 0, duration: 0.2 }, 0.65)
-          .to(vignette, { autoAlpha: 0, duration: 0.2 }, 0.65)
-          .to(stage, {
-            "--hero-shadow-opacity": 0,
-            "--hero-shadow-scale": 0.58,
-            "--hero-shadow-y": "22px",
-            duration: 0.07,
-          }, 0.70)
-          .to(layers.burger, { yPercent: 0, rotate: 0, duration: 0.1 }, 0.86)
-          .set(firstMenuBurger, { opacity: 1 }, 0.98)
-          .set(layers.burger, { opacity: 0 }, 0.98)
-          .to({}, { duration: 0.02 }, 0.98);
+            if (copy) gsap.set(copy, { y: 0, autoAlpha: 1 });
+            if (eyebrow) gsap.set(eyebrow, { y: 0, autoAlpha: 1 });
+            if (introScene) gsap.set(introScene, { autoAlpha: 1, scale: 1, force3D: true });
+            if (progressFill) {
+              gsap.set(progressFill, desktop ? { scaleY: 0, scaleX: 1 } : { scaleX: 0, scaleY: 1 });
+            }
+            if (scrollCue) gsap.set(scrollCue, { opacity: 1 });
+            gsap.set([background, lighting, vignette, footer], { autoAlpha: 1 });
+            if (firstMenuBurger) gsap.set(firstMenuBurger, { opacity: 0 });
+
+            let lastPointerNone = false;
+            let lastCopyInert = false;
+
+            const timeline = gsap.timeline({
+              defaults: { ease: "power3.out" },
+              scrollTrigger: {
+                trigger: section,
+                start: "top top",
+                end: "bottom bottom",
+                scrub: coarse ? true : 0.14,
+                invalidateOnRefresh: true,
+                onUpdate: (trigger: InstanceType<typeof ScrollTrigger>) => {
+                  const pointerNone = trigger.progress >= 0.99;
+                  if (pointerNone !== lastPointerNone) {
+                    lastPointerNone = pointerNone;
+                    stage.style.pointerEvents = pointerNone ? "none" : "";
+                  }
+                  const copyInert = trigger.progress >= 0.24;
+                  if (copy && copyInert !== lastCopyInert) {
+                    lastCopyInert = copyInert;
+                    copy.inert = copyInert;
+                  }
+                },
+              },
+            });
+
+            if (progressFill) {
+              timeline.to(
+                progressFill,
+                desktop ? { scaleY: 1, duration: 1, ease: "none" } : { scaleX: 1, duration: 1, ease: "none" },
+                0,
+              );
+            }
+            if (scrollCue) {
+              timeline.to(scrollCue, { opacity: 0, duration: 0.1, ease: "none" }, 0);
+            }
+
+            timeline
+              .to(eyebrow, { autoAlpha: 0, y: -14, duration: 0.08 }, 0.03)
+              .to(copy, { autoAlpha: 0, y: -36, duration: 0.12 }, 0.04)
+              .to(introScene, { autoAlpha: 0, scale: desktop ? 1.15 : 1.06, duration: 0.16, ease: "power2.inOut" }, 0.02)
+              .to(layers.table, { opacity: 1, yPercent: 0, scale: 1, duration: 0.12 }, 0.04)
+              .to(layers.plate, { opacity: 1, xPercent: 0, yPercent: 0, scale: 1, rotate: 0, duration: 0.14 }, 0.14)
+              .to(layers.burger, { opacity: 1, xPercent: 0, yPercent: 0, scale: 1, rotate: 0, duration: 0.16 }, 0.25)
+              .to(layers.burgerName, { opacity: 1, x: 0, duration: 0.16 }, 0.25)
+              .to(layers.seal, { opacity: 1, scale: 1, rotate: 0, duration: 0.1 }, 0.46)
+              .to(layers.lamp, { opacity: 1, yPercent: 0, scale: 1, duration: 0.1 }, 0.51)
+              .to(layers.steam, { opacity: desktop ? 0.82 : 0.48, duration: 0.22 }, 0.42);
+
+            if (desktop) {
+              timeline.to(stage, {
+                "--hero-shadow-opacity": 0.68,
+                "--hero-shadow-x": "-8px",
+                "--hero-shadow-y": "13px",
+                "--hero-shadow-scale": 1,
+                "--hero-shadow-blur": "18px",
+                duration: 0.18,
+              }, 0.25);
+            }
+
+            // Keep the assembled composition briefly before the next section arrives.
+            timeline
+              .to(layers.burger, { yPercent: -1.5, rotate: 0.4, duration: 0.08 }, 0.57)
+              .to(layers.plate, { yPercent: 1.2, duration: 0.08 }, 0.57)
+              .to(layers.seal, { yPercent: -2, rotate: 2, duration: 0.08 }, 0.57)
+              .to(layers.lamp, { yPercent: -19, duration: 0.08 }, 0.57);
+
+            if (desktop) {
+              timeline.to(stage, {
+                "--hero-shadow-x": "10px",
+                "--hero-shadow-y": "16px",
+                "--hero-shadow-blur": "20px",
+                "--hero-shadow-opacity": 0.58,
+                duration: 0.12,
+              }, 0.57);
+            }
+
+            // The next section rises over the hero; the burger is the only layer retained.
+            timeline
+              .to(footer, { autoAlpha: 0, duration: 0.06 }, 0.64)
+              .to(layers.table, { opacity: 0, yPercent: 14, scale: 0.94, duration: 0.07 }, 0.65)
+              .to(layers.plate, { opacity: 0, yPercent: 18, rotate: 3, duration: 0.07 }, 0.70)
+              .to(layers.burgerName, { opacity: 0, x: -60, duration: 0.07 }, 0.70)
+              .to(layers.seal, { opacity: 0, scale: 0.54, rotate: 18, duration: 0.07 }, 0.70)
+              .to(layers.lamp, { opacity: 0, yPercent: -28, scale: 0.82, duration: 0.07 }, 0.70)
+              .to(layers.steam, { opacity: 0, yPercent: -35, scale: 0.7, duration: 0.07 }, 0.70)
+              .to(background, { autoAlpha: 0, duration: 0.32 }, 0.65)
+              .to(lighting, { autoAlpha: 0, duration: 0.2 }, 0.65)
+              .to(vignette, { autoAlpha: 0, duration: 0.2 }, 0.65);
+
+            if (desktop) {
+              timeline.to(stage, {
+                "--hero-shadow-opacity": 0,
+                "--hero-shadow-scale": 0.58,
+                "--hero-shadow-y": "22px",
+                duration: 0.07,
+              }, 0.70);
+            }
+
+            timeline
+              .to(layers.burger, { yPercent: 0, rotate: 0, duration: 0.1 }, 0.86)
+              .set(firstMenuBurger, { opacity: 1 }, 0.98)
+              .set(layers.burger, { opacity: 0 }, 0.98)
+              .to({}, { duration: 0.02 }, 0.98);
+
+            return () => {
+              stage.style.pointerEvents = "";
+              if (copy) copy.inert = false;
+            };
+          },
+        );
 
         ScrollTrigger.refresh();
         stage.dataset.ready = "true";
 
         cleanupGsap = () => {
-          timeline.scrollTrigger?.kill();
-          timeline.kill();
+          mm.revert();
           stage.style.pointerEvents = "";
         };
       })
@@ -195,17 +253,17 @@ export function HeroExperience() {
   return (
     <section id="inicio" ref={sectionRef} className="hero hero--layered" aria-labelledby="hero-title">
       <div className="hero__stage" ref={stageRef}>
-        <img className="hero__background" src="/hero-img/background.png" alt="" aria-hidden="true" fetchPriority="high" />
+        <img className="hero__background" src="/hero-img/background.webp" alt="" aria-hidden="true" decoding="async" />
         <div ref={introSceneRef} className="hero__intro-scene" aria-hidden="true">
           <img className="hero__intro-bg" src="/images/ambiente.jpg" alt="" fetchPriority="high" />
           <div className="hero__intro-scrim" />
         </div>
 
         <div className="hero__art" aria-hidden="true">
-          <img ref={lampRef} className="hero__lamp" src="/hero-img/lamp.png" alt="" />
-          <img ref={tableRef} className="hero__table" src="/hero-img/table.png" alt="" />
+          <img ref={lampRef} className="hero__lamp" src="/hero-img/lamp.webp" alt="" decoding="async" />
+          <img ref={tableRef} className="hero__table" src="/hero-img/table.webp" alt="" decoding="async" />
           <div className="hero__plate-anchor">
-            <img ref={plateRef} className="hero__plate" src="/hero-img/plate.png" alt="" />
+            <img ref={plateRef} className="hero__plate" src="/hero-img/plate.webp" alt="" decoding="async" />
           </div>
           <div className="hero__burger-anchor">
             <span className="hero__burger-name" aria-hidden="true">
@@ -214,7 +272,7 @@ export function HeroExperience() {
                 <span className="hero__burger-name-bacon">BACON</span>
               </span>
             </span>
-            <img ref={burgerRef} className="hero__burger" src="/hero-img/burguer.png" alt="" />
+            <img ref={burgerRef} className="hero__burger" src="/hero-img/burguer.webp" alt="" decoding="async" />
             <div ref={steamRef} className="hero__steam" aria-hidden="true">
               <svg className="hero__steam-defs" width="0" height="0" focusable="false">
                 <defs>
@@ -291,7 +349,7 @@ export function HeroExperience() {
               </div>
             </div>
           </div>
-          <img ref={sealRef} className="hero__seal" src="/hero-img/selo.png" alt="" />
+          <img ref={sealRef} className="hero__seal" src="/hero-img/selo.webp" alt="" decoding="async" />
         </div>
 
         <div className="hero__light" aria-hidden="true" />
